@@ -2,31 +2,35 @@
 
 # Luis Osio Chico
 
-**AI engineer** · Colombia (UTC-5) · 3+ years in production systems · open to remote
+**AI engineer** · Colombia (UTC-5) · 3+ years in software development · open to remote
 
-I build AI systems that answer with sources — or don't answer at all.
+I build AI systems that cite their sources or say when the evidence falls short.
 
 ## see it refuse
 
 ```bash
 curl -N "https://luisosio.dev/sr/v1/ask?q=does+ashwagandha+help+sleep"
 
-# the other fork — a question the corpus can carry, cited PMIDs and all:
+# Compare the result with a question that has supporting studies.
 curl -N "https://luisosio.dev/sr/v1/ask?q=does+creatine+help+build+muscle"
 ```
 
-the finding behind the design: on 4,026 admitted eval rows, **52% of "covered" questions had no real supporting evidence** — a system that answers whatever it retrieves fabricates on half its input, so this one checks every claim before trusting it. golden + held-out evals are committed; every prod run leaves a public trace at `GET luisosio.dev/sr/v1/run/{rid}`.
+My first filter kept 4,026 questions. For **2,080 of them (52%)**, [a second check](https://github.com/LOsioChico/supplements-rag/blob/main/evals/README.md#semantic-verification-vllm_sr_api_key-python-evalsverifypy---repropose) found that none of the suggested papers supported an answer. So I check each claim against the paper it cites.
 
 ```text
-     ┌─ eval admission · noise gets rejected before testing ────┐
+     ┌─ eval admission · how I split the test questions ────────┐
      │  collected                                       5,569   │
-     │  ├─ rejected · no evidence in the corpus         1,543   │
+     │  ├─ rejected                                     1,543   │
+     │  │  ├─ keyword hit, label said “insufficient”    1,445   │
+     │  │  └─ no match above the search threshold          98   │
      │  └─ admitted                                     4,026   │
-     │     ├─ golden · the tuning set                     126   │
-     │     └─ held-out · never tuned                      199   │
+     ├──────────────────────────────────────────────────────────┤
+     │  tuning set · 120 sampled + 6 written by hand      126   │
+     │  held-out set · used only for testing              199   │
      └──────────────────────────────────────────────────────────┘
-      rejected rows keep their reason in evals/rejected.jsonl
 ```
+
+[How I build the test sets](https://github.com/LOsioChico/supplements-rag/blob/main/evals/README.md#layout) · [Tuning set](https://github.com/LOsioChico/supplements-rag/blob/main/evals/golden.jsonl) · [Held-out set](https://github.com/LOsioChico/supplements-rag/blob/main/evals/heldout.jsonl)
 
 ```text
         question ──▶ gate ──▶ retrieve ──▶ verify, claim by claim
@@ -45,25 +49,26 @@ the finding behind the design: on 4,026 admitted eval rows, **52% of "covered" q
 
 | | what it does | status |
 | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [**supplements-rag**](https://github.com/LOsioChico/supplements-rag) | evidence-bounded RAG over 17.7k PubMed abstracts — answers with cited PMIDs, or abstains. evals committed; fixes are measured, not vibes. | [![supplements api](https://img.shields.io/website?url=https%3A%2F%2Fluisosio.dev%2Fsr%2Fv1%2Fping&up_message=live&down_message=down&style=flat-square&label=api&cacheSeconds=900)](https://luisosio.dev/sr/v1/ping) |
-| [**mdingest**](https://github.com/LOsioChico/mdingest) | articles to clean Markdown for LLMs. Cloudflare Workers, four interfaces on one core (REST, CLI, web, MCP). | [![mdingest api](https://img.shields.io/website?url=https%3A%2F%2Fmdingest.knightker.workers.dev%2Fv1&up_message=live&down_message=down&style=flat-square&label=api&cacheSeconds=900)](https://mdingest.knightker.workers.dev/v1) |
-| [**italki-cli**](https://github.com/LOsioChico/italki-cli) | italki from the terminal: lessons, teachers, scheduling. Ships as a CLI and an MCP server. | [![last commit](https://img.shields.io/github/last-commit/LOsioChico/italki-cli?style=flat-square&label=updated)](https://github.com/LOsioChico/italki-cli) |
+| [**supplements-rag**](https://github.com/LOsioChico/supplements-rag) | Searches about 17,700 PubMed abstracts and links claims to the studies behind them. | [![supplements api](https://img.shields.io/website?url=https%3A%2F%2Fluisosio.dev%2Fsr%2Fv1%2Fping&up_message=live&down_message=down&style=flat-square&label=api&cacheSeconds=900)](https://luisosio.dev/sr/v1/ping) |
+| [**mdingest**](https://github.com/LOsioChico/mdingest) | Turns articles into Markdown through the web, REST, CLI or MCP. | [![mdingest api](https://img.shields.io/website?url=https%3A%2F%2Fmdingest.knightker.workers.dev%2Fv1&up_message=live&down_message=down&style=flat-square&label=api&cacheSeconds=900)](https://mdingest.knightker.workers.dev/v1) |
+| [**italki-cli**](https://github.com/LOsioChico/italki-cli) | Finds tutors, compares prices and checks lesson times from a terminal or AI agent. | [![last commit](https://img.shields.io/github/last-commit/LOsioChico/italki-cli?style=flat-square&label=updated)](https://github.com/LOsioChico/italki-cli) |
 
 ```bash
-curl "https://mdingest.knightker.workers.dev/v1/devto?url=<any dev.to article>"
+curl -fsSG "https://mdingest.knightker.workers.dev/v1/devto" \
+  --data-urlencode "url=https://dev.to/losiochico1/i-built-a-rag-that-refuses-to-answer-and-measured-when-it-should-1ag"
 ```
 
 ## read me like one too
 
-this dossier is machine-readable end to end — recruiters and agents read the same truth:
+My portfolio also serves the data behind each page.
 
 ```bash
-curl luisosio.dev/v1/me.json        # the profile as JSON
-curl luisosio.dev/llms.txt          # curated index for LLMs
-curl luisosio.dev/.well-known/ai-catalog.json  # agent-facing capability catalog
+curl -fsSL https://luisosio.dev/v1/me.json                  # profile
+curl -fsSL https://luisosio.dev/llms.txt                    # reading list for LLMs
+curl -fsSL https://luisosio.dev/.well-known/ai-catalog.json  # agent capabilities
 ```
 
-or skip the curl — the dossier is itself an MCP server:
+You can also connect an MCP client directly to my portfolio.
 
 ```json
 { "mcpServers": { "luis-osio": { "url": "https://luisosio.dev/v1/mcp" } } }
@@ -71,42 +76,43 @@ or skip the curl — the dossier is itself an MCP server:
 
 ## writing
 
-- [I built a RAG that refuses to answer — and measured when it should](https://dev.to/losiochico1/i-built-a-rag-that-refuses-to-answer-and-measured-when-it-should-1ag) — the eval contract, the 52% finding, and what a rescue pass moved
+- [I built a RAG that refuses to answer — and measured when it should](https://dev.to/losiochico1/i-built-a-rag-that-refuses-to-answer-and-measured-when-it-should-1ag)
 
 ## track record
 
-- **TXEN** · ai engineer, dec 2025 – present. Hybrid RAG in Python/FastAPI over municipal tax statutes (`pgvector`, keyword search, reranking, cited answers with abstention — validated against the accounting team's golden dataset); Doru's speech→structured clinical-record pipeline (Pydantic validation, event-driven reminders). Also the boring production wins: a hot endpoint from 5–8s to ~150ms, a 19-phase PostgreSQL migration across all 1,103 Colombian municipalities, prod moved to a new AWS account in <12h.
-- **Nord Tech** · junior to software engineer in under a year. Real-time reservation/streaming platform (scala, kafka, websockets); modernized a 100+ endpoint fintech codebase ahead of AWS Lambda's Node 14 deprecation.
+- **TXEN** · Dec 2025 – present. I started as a full-stack developer and became an AI engineer. I helped build Péntica’s tax search, which shows Colombian accountants the exact rule behind each answer. For Doru, I worked on a tool that turns recorded visits into draft notes for veterinarians.
+- **Nord Tech** · I upgraded 100+ API endpoints for a lending app on AWS Lambda. After my promotion, I reviewed code for two junior developers.
 
 ## numbers
 
 ```text
-┌──────────────┬──────────────┬──────────────┬──────────────┐
-│  ~$0.0007    │  ~150ms      │  1,103       │  <12mo       │
-│  a fully-    │  selector    │  Colombian   │  junior to   │
-│  traced run  │  endpoint    │  towns live  │  SWE promo   │
-│  costs       │  (was 5-8s)  │  on platform │              │
-│  (61 calls)  │              │              │              │
-└──────────────┴──────────────┴──────────────┴──────────────┘
+┌──────────────┬──────────────┬────────────────┬──────────────┐
+│   ~$0.0007   │   ~150 ms    │     1,103      │  <12 months  │
+├──────────────┼──────────────┼────────────────┼──────────────┤
+│ one RAG run  │ to load the  │ municipalities │ from junior  │
+│   with 61    │ company list │   in the tax   │ to software  │
+│ model calls  │ (was 5–8 s)  │   migration    │   engineer   │
+└──────────────┴──────────────┴────────────────┴──────────────┘
 ```
 
-_The run cost comes from the pipeline's own ledger in the [repo](https://github.com/LOsioChico/supplements-rag); the production numbers are on the [CV](https://luisosio.dev/cv.pdf). Happy to walk through any of them._
+_The [sample run](https://github.com/LOsioChico/supplements-rag#what-a-question-looks-like) includes its call count and estimated cost._ [View my CV](https://luisosio.dev/cv.pdf)
 
 ## now
 
-- working: ai engineer at TXEN (B2B SaaS — Python/FastAPI RAG & speech-to-text clinical AI pipelines, TypeScript/AWS)
-- building: python/fastapi AI systems — [supplements-rag](https://github.com/LOsioChico/supplements-rag) shipped; next eval tooling lands as it ships
-- open to: ai engineer / backend / full-stack roles · remote · LATAM and US time zones
+- [Ask the File](https://luisosio.dev/work/ask-the-file/) answers questions about my work and shows where each answer came from.
+- I'm open to remote AI engineering, backend and full-stack roles in US and Latin American time zones.
 
 <!-- now:start -->
 > _auto-updated daily by CI_
 >
-> mdingest api: **v1 · live** · last public push: **[LOsioChico](https://github.com/LOsioChico/LOsioChico)** · pulse 2026-12-17
+> mdingest api: **v1 · live** · last project push: **[mdingest](https://github.com/LOsioChico/mdingest)** · pulse 2026-12-17
 <!-- now:end -->
 
 ## how i work
 
-Python/FastAPI for AI services; TypeScript/Node where production history lives. I ship MCP servers — mdingest, italki-cli, the dossier itself — I build AI tooling, not just use it. Verified the boring way: types, tests, evals. This README updates itself via CI; proof is in the Actions tab.
+I asked about arnica. The system cited a paper on *Artemisia annua*, a different plant. I added a check for the substance named in the question and a [test that catches the same mistake](https://github.com/LOsioChico/supplements-rag/blob/6876cecaa52dbf5a039300cc4383a696d8d37c02/tests/test_extract.py#L107-L134).
+
+I use Python and FastAPI for AI services and TypeScript for the tools my agents call.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cfastapi%2Cts%2Creact%2Cnodejs%2Cpostgres%2Caws%2Ccloudflare%2Cdocker%2Cbun%2Castro%2Credis&theme=dark" />

@@ -26,10 +26,10 @@ async function mdingestStatus() {
   return "mdingest api: **down**";
 }
 
-async function lastPublicPush() {
+async function lastProjectPush() {
   try {
     const res = await fetch(
-      "https://api.github.com/users/LOsioChico/repos?type=public&sort=pushed&per_page=1",
+      "https://api.github.com/users/LOsioChico/repos?type=public&sort=pushed&direction=desc&per_page=30",
       {
         headers: {
           "User-Agent": "readme-pulse",
@@ -41,16 +41,20 @@ async function lastPublicPush() {
       },
     );
     if (!res.ok) return null;
-    const [repo] = await res.json();
+    // The daily README commit would otherwise keep the profile itself on top.
+    const repos = await res.json();
+    const repo = repos.find(
+      (item) => !item.private && item.pushed_at && item.name.toLowerCase() !== "losiochico",
+    );
     if (!repo) return null;
-    return `last public push: **[${repo.name}](${repo.html_url})**`;
+    return `last project push: **[${repo.name}](${repo.html_url})**`;
   } catch {
     return null;
   }
 }
 
 const pulse = new Date().toISOString().slice(0, 10);
-const parts = [await mdingestStatus(), await lastPublicPush(), `pulse ${pulse}`].filter(Boolean);
+const parts = [await mdingestStatus(), await lastProjectPush(), `pulse ${pulse}`].filter(Boolean);
 const block = `${START}\n> _auto-updated daily by CI_\n>\n> ${parts.join(" · ")}\n${END}`;
 
 const md = readFileSync(README, "utf8");
