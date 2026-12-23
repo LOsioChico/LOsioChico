@@ -105,7 +105,7 @@ _The [sample run](https://github.com/LOsioChico/supplements-rag#what-a-question-
 <!-- now:start -->
 > _auto-updated daily by CI_
 >
-> mdingest api: **v1 · live** · last project push: **[mdingest](https://github.com/LOsioChico/mdingest)** · pulse 2026-12-22
+> mdingest api: **v1 · live** · last project push: **[mdingest](https://github.com/LOsioChico/mdingest)** · pulse 2026-12-23
 <!-- now:end -->
 
 ## how i work
