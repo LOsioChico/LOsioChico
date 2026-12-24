@@ -4,7 +4,7 @@
 
 **AI engineer** · Colombia (UTC-5) · 3+ years in software development · open to remote
 
-I build AI systems that cite their sources or say when the evidence falls short.
+I build AI systems that cite their sources or say when the evidence falls short. [See my assistant answer “What’s Luis’s stack?”](https://luisosio.dev/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ask-the-file#ask-the-file-demo)
 
 ## see it refuse
 
@@ -49,9 +49,9 @@ My first filter kept 4,026 questions. For **2,080 of them (52%)**, [a second che
 
 | | what it does | status |
 | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [**supplements-rag**](https://github.com/LOsioChico/supplements-rag) | Searches about 17,700 PubMed abstracts and links claims to the studies behind them. | [![supplements api](https://img.shields.io/website?url=https%3A%2F%2Fluisosio.dev%2Fsr%2Fv1%2Fping&up_message=live&down_message=down&style=flat-square&label=api&cacheSeconds=900)](https://luisosio.dev/sr/v1/ping) |
-| [**mdingest**](https://github.com/LOsioChico/mdingest) | Turns articles into Markdown through the web, REST, CLI or MCP. | [![mdingest api](https://img.shields.io/website?url=https%3A%2F%2Fmdingest.knightker.workers.dev%2Fv1&up_message=live&down_message=down&style=flat-square&label=api&cacheSeconds=900)](https://mdingest.knightker.workers.dev/v1) |
-| [**italki-cli**](https://github.com/LOsioChico/italki-cli) | Finds tutors, compares prices and checks lesson times from a terminal or AI agent. | [![last commit](https://img.shields.io/github/last-commit/LOsioChico/italki-cli?style=flat-square&label=updated)](https://github.com/LOsioChico/italki-cli) |
+| [**supplements-rag**](https://github.com/LOsioChico/supplements-rag) | Searches over 17,000 PubMed abstracts. [Check an answer against the paper](https://luisosio.dev/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=supplements-rag#evaluation). | [![supplements api](https://img.shields.io/website?url=https%3A%2F%2Fluisosio.dev%2Fsr%2Fv1%2Fping&up_message=live&down_message=down&style=flat-square&label=api&cacheSeconds=900)](https://luisosio.dev/sr/v1/ping) |
+| [**mdingest**](https://github.com/LOsioChico/mdingest) | Turns articles into clean Markdown via REST, CLI or MCP. [Try an article](https://luisosio.dev/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=mdingest#mdingest-demo). | [![mdingest api](https://img.shields.io/website?url=https%3A%2F%2Fmdingest.knightker.workers.dev%2Fv1&up_message=live&down_message=down&style=flat-square&label=api&cacheSeconds=900)](https://mdingest.knightker.workers.dev/v1) |
+| [**italki-cli**](https://github.com/LOsioChico/italki-cli) | Compares tutors, prices and lesson times. [Replay my search](https://luisosio.dev/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=italki-cli#italki-cli-demo). | [![last commit](https://img.shields.io/github/last-commit/LOsioChico/italki-cli?style=flat-square&label=updated)](https://github.com/LOsioChico/italki-cli) |
 
 ```bash
 curl -fsSG "https://mdingest.knightker.workers.dev/v1/devto" \
@@ -60,7 +60,7 @@ curl -fsSG "https://mdingest.knightker.workers.dev/v1/devto" \
 
 ## read me like one too
 
-My portfolio also serves the data behind each page.
+You can read my portfolio as JSON or Markdown, or connect your AI assistant over MCP.
 
 ```bash
 curl -fsSL https://luisosio.dev/v1/me.json                  # profile
@@ -99,7 +99,7 @@ _The [sample run](https://github.com/LOsioChico/supplements-rag#what-a-question-
 
 ## now
 
-- [Ask the File](https://luisosio.dev/work/ask-the-file/) answers questions about my work and shows where each answer came from.
+- [Ask the File](https://luisosio.dev/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ask-the-file#ask-the-file) answers questions about my work and shows where each answer came from.
 - I'm open to remote AI engineering, backend and full-stack roles in US and Latin American time zones.
 
 <!-- now:start -->
@@ -119,4 +119,4 @@ I use Python and FastAPI for AI services and TypeScript for the tools my agents 
   <img src="https://skillicons.dev/icons?i=py%2Cfastapi%2Cts%2Creact%2Cnodejs%2Cpostgres%2Caws%2Ccloudflare%2Cdocker%2Cbun%2Castro%2Credis&theme=light" alt="Python, FastAPI, TypeScript, React, Node.js, PostgreSQL, AWS, Cloudflare, Docker, Bun, Astro, Redis" />
 </picture>
 
-<sub>[luisosio.dev](https://luisosio.dev) · [osiochico@gmail.com](mailto:osiochico@gmail.com) · [linkedin](https://linkedin.com/in/losiochico) · [dev.to](https://dev.to/losiochico1) · es native, en B2</sub>
+<sub>[luisosio.dev](https://luisosio.dev/?utm_source=github&utm_medium=referral&utm_campaign=readme#work) · [osiochico@gmail.com](mailto:osiochico@gmail.com) · [linkedin](https://linkedin.com/in/losiochico) · [dev.to](https://dev.to/losiochico1) · es native, en B2</sub>
