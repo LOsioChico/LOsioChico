@@ -55,7 +55,7 @@ My first filter kept 4,026 questions. For **2,080 of them (52%)**, [a second che
 
 ```bash
 curl -fsSG "https://mdingest.knightker.workers.dev/v1/devto" \
-  --data-urlencode "url=https://dev.to/losiochico1/i-built-a-rag-that-refuses-to-answer-and-measured-when-it-should-1ag"
+  --data-urlencode "url=https://dev.to/nestjs/nestjs-production-checklist-17-checks-before-you-deploy-1d0j"
 ```
 
 ## read me like one too
@@ -73,10 +73,6 @@ You can also connect an MCP client directly to my portfolio.
 ```json
 { "mcpServers": { "luis-osio": { "url": "https://luisosio.dev/v1/mcp" } } }
 ```
-
-## writing
-
-- [I built a RAG that refuses to answer — and measured when it should](https://dev.to/losiochico1/i-built-a-rag-that-refuses-to-answer-and-measured-when-it-should-1ag)
 
 ## track record
 
