@@ -78,6 +78,7 @@ You can also connect an MCP client directly to my portfolio.
 
 - **TXEN** · Dec 2025 – present. I started as a full-stack developer and became an AI engineer. I helped build Péntica’s tax search, which shows Colombian accountants the exact rule behind each answer. For Doru, I worked on a tool that turns recorded visits into draft notes for veterinarians.
 - **Nord Tech** · I upgraded 100+ API endpoints for a lending app on AWS Lambda. After my promotion, I reviewed code for two junior developers.
+- **Open source** · I clarified [when a NestJS cache miss returns `undefined`](https://github.com/nestjs/docs.nestjs.com/pull/3415). I also fixed [Portkey’s Node.js example](https://github.com/Portkey-AI/gateway/pull/387) and [a loop in Scala’s guide for JavaScript developers](https://github.com/scala/docs.scala-lang/pull/3038).
 
 ## numbers
 
@@ -106,7 +107,7 @@ _The [sample run](https://github.com/LOsioChico/supplements-rag#what-a-question-
 
 ## how i work
 
-I asked about arnica. The system cited a paper on *Artemisia annua*, a different plant. I added a check for the substance named in the question and a [test that catches the same mistake](https://github.com/LOsioChico/supplements-rag/blob/6876cecaa52dbf5a039300cc4383a696d8d37c02/tests/test_extract.py#L107-L134).
+I asked about arnica. The system cited a paper on *Artemisia annua*, a different plant. I added a check for the substance named in the question. [Run the offline test to see when the wrong paper still gets through.](https://github.com/LOsioChico/supplements-rag#check-a-source-offline)
 
 I use Python and FastAPI for AI services and TypeScript for the tools my agents call.
 
